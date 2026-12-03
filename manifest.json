@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Dafter",
+  "version": "0.1.0",
+  "description": "Select a phrase, press a shortcut or right-click, and it is saved in your notebook with its source. Find it later, read more, and get gentle reminders. Private: stays on your device.",
+  "minimum_chrome_version": "110",
+  "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_title": "Dafter", "default_popup": "popup.html" },
+  "options_ui": { "page": "notebook.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "commands": {
+    "save-selection": {
+      "suggested_key": { "default": "Alt+S", "mac": "Alt+S" },
+      "description": "Save the selected text to Dafter"
+    }
+  },
+  "permissions": ["contextMenus", "activeTab", "scripting", "storage", "unlimitedStorage", "notifications", "alarms", "idle"]
+}
