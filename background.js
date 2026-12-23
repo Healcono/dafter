@@ -20,14 +20,14 @@ function showToast(message) {
   const box = document.createElement('div');
   box.textContent = message;
   box.setAttribute('role', 'status');
-  box.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483647;background:#FF2E93;color:#2A0B18;font:700 14px system-ui,sans-serif;padding:10px 18px;border-radius:24px;box-shadow:0 0 18px rgba(255,46,147,.7),0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s';
+  box.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483647;background:#FF2E93;color:#2A0B18;font:700 14px Vazirmatn,Tahoma,system-ui,sans-serif;direction:rtl;padding:10px 18px;border-radius:24px;box-shadow:0 0 18px rgba(255,46,147,.7),0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s';
   root.append(box);
   (document.body || document.documentElement).appendChild(host);
   requestAnimationFrame(() => { box.style.opacity = '1'; });
   setTimeout(() => { box.style.opacity = '0'; setTimeout(() => host.remove(), 300); }, 1800);
 }
 
-const MSG = { saved: 'Saved to Dafter', dup: 'Already in Dafter', empty: 'Select some text first' };
+const MSG = { saved: 'در دفتر ذخیره شد', dup: 'این متن قبلاً در دفتر هست', empty: 'اول متنی را انتخاب کنید' };
 
 async function feedback(tab, status) {
   try {
@@ -48,7 +48,7 @@ async function saveFromTab(tab, text) {
 
 function createMenu() {
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: MENU, title: 'Save to Dafter', contexts: ['selection'] });
+    chrome.contextMenus.create({ id: MENU, title: 'ذخیره در دفتر', contexts: ['selection'] });
   });
 }
 
@@ -94,10 +94,10 @@ async function remind(force) {
   const n = list[Math.floor(Math.random() * list.length)];
   recent = [...recent, n.id].slice(-Math.max(1, Math.min(20, notes.length - 1)));
   chrome.notifications.create('r:' + n.id + ':' + Date.now(), {
-    type: 'basic', iconUrl: 'icons/icon-128.png', title: 'From your Dafter',
+    type: 'basic', iconUrl: 'icons/icon-128.png', title: 'از دفتر شما',
     message: n.text.length > 240 ? n.text.slice(0, 237) + '…' : n.text,
     contextMessage: n.title || n.host || '',
-    buttons: [{ title: 'Open notebook' }, { title: 'Another' }]
+    buttons: [{ title: 'باز کردن دفتر' }, { title: 'یکی دیگر' }]
   });
   return { shown: true, id: n.id };
 }

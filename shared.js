@@ -65,20 +65,23 @@ export function searchLinks(text) {
 
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 
+/** Persian digits for counts shown in the interface. */
+export const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
 export function toMarkdown(notes) {
   return notes.map((n) => {
     const lines = ['- “' + n.text + '”'];
     const src = n.url ? `[${n.title || n.host || n.url}](${n.url})` : '';
-    lines.push('  — ' + [src, 'saved ' + day(n.created)].filter(Boolean).join(', '));
-    if (n.tags.length) lines.push('  Tags: ' + n.tags.map((t) => '#' + t).join(' '));
-    if (n.note) lines.push('  Note: ' + n.note.replace(/\n/g, ' '));
+    lines.push('  — ' + [src, 'ذخیره در ' + day(n.created)].filter(Boolean).join('، '));
+    if (n.tags.length) lines.push('  برچسب‌ها: ' + n.tags.map((t) => '#' + t).join(' '));
+    if (n.note) lines.push('  یادداشت: ' + n.note.replace(/\n/g, ' '));
     return lines.join('\n');
   }).join('\n\n') + '\n';
 }
 
 const csvCell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
 export function toCsv(notes) {
-  const head = ['text', 'source_title', 'source_url', 'tags', 'note', 'saved'];
+  const head = ['متن', 'عنوان منبع', 'نشانی منبع', 'برچسب‌ها', 'یادداشت', 'تاریخ ذخیره'];
   const rows = notes.map((n) => [n.text, n.title, n.url, n.tags.join(' '), n.note, day(n.created)].map(csvCell).join(','));
   return '﻿' + [head.join(','), ...rows].join('\r\n') + '\r\n';
 }
