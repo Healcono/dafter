@@ -1,6 +1,8 @@
 import { addNote, getNotes, getSettings } from './shared.js';
 
 const MENU = 'dafter-save';
+// Firefox has no buttons on notifications; clicking the notification opens the notebook.
+const FIREFOX = navigator.userAgent.includes('Firefox/');
 
 // Runs inside the page (injected on demand after your shortcut or right-click).
 function readSelection() {
@@ -101,13 +103,13 @@ async function remind(force) {
     type: 'basic', iconUrl: 'icons/icon-128.png', title: 'از دفتر شما',
     message: n.text.length > 240 ? n.text.slice(0, 237) + '…' : n.text,
     contextMessage: n.title || n.host || '',
-    buttons: [{ title: 'باز کردن دفتر' }, { title: 'یکی دیگر' }]
+    ...(FIREFOX ? {} : { buttons: [{ title: 'باز کردن دفتر' }, { title: 'یکی دیگر' }] })
   });
   return { shown: true, id: n.id };
 }
 
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'resurface') remind(false); });
-chrome.notifications.onButtonClicked.addListener(async (nid, i) => {
+chrome.notifications.onButtonClicked?.addListener(async (nid, i) => {
   chrome.notifications.clear(nid);
   if (i === 0) chrome.runtime.openOptionsPage(); else remind(true);
 });
