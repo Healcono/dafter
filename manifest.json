@@ -1,17 +1,26 @@
 {
   "manifest_version": 3,
-  "name": "دفتر",
-  "version": "0.2.1",
-  "description": "عبارتی را انتخاب کنید، میان‌بر را بزنید یا راست‌کلیک کنید تا با نشانی منبعش در دفترتان ذخیره شود. بعداً پیدایش کنید، بیشتر بخوانید و یادآوری ملایم بگیرید. خصوصی: همه‌چیز روی همین دستگاه می‌ماند.",
+  "name": "__MSG_name__",
+  "short_name": "__MSG_shortName__",
+  "version": "0.3.0",
+  "description": "__MSG_description__",
+  "default_locale": "fa",
+  "homepage_url": "https://www.healcono.com/",
   "minimum_chrome_version": "110",
   "icons": {
     "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "دفتر",
-    "default_popup": "popup.html"
+    "default_title": "__MSG_name__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
   },
   "options_ui": {
     "page": "notebook.html",
@@ -39,5 +48,17 @@
     "notifications",
     "alarms",
     "idle"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/vazirmatn.woff2"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "use_dynamic_url": true
+    }
   ]
 }

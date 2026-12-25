@@ -12,6 +12,10 @@ function readSelection() {
   return s;
 }
 function showToast(message) {
+  try {
+    const face = new FontFace('HC Vazirmatn', `url("${chrome.runtime.getURL('fonts/vazirmatn.woff2')}")`, { weight: '100 900' });
+    face.load().then((f) => document.fonts.add(f)).catch(() => {});
+  } catch (e) { /* the system font is used instead */ }
   const old = document.getElementById('dafter-toast');
   if (old) old.remove();
   const host = document.createElement('div');
@@ -20,7 +24,7 @@ function showToast(message) {
   const box = document.createElement('div');
   box.textContent = message;
   box.setAttribute('role', 'status');
-  box.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483647;background:#FF2E93;color:#2A0B18;font:700 14px Vazirmatn,Tahoma,system-ui,sans-serif;direction:rtl;padding:10px 18px;border-radius:24px;box-shadow:0 0 18px rgba(255,46,147,.7),0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s';
+  box.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483647;background:#56675a;color:#fff;font:700 14px "HC Vazirmatn",Vazirmatn,Tahoma,sans-serif;direction:rtl;padding:10px 18px;border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s';
   root.append(box);
   (document.body || document.documentElement).appendChild(host);
   requestAnimationFrame(() => { box.style.opacity = '1'; });
@@ -31,7 +35,7 @@ const MSG = { saved: 'در دفتر ذخیره شد', dup: 'این متن قبل
 
 async function feedback(tab, status) {
   try {
-    await chrome.action.setBadgeBackgroundColor({ color: '#FF2E93' });
+    await chrome.action.setBadgeBackgroundColor({ color: '#56675a' });
     await chrome.action.setBadgeText({ text: status === 'empty' ? '!' : '✓' });
     setTimeout(() => chrome.action.setBadgeText({ text: '' }), 1800);
   } catch (e) { /* optional */ }

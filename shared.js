@@ -14,6 +14,12 @@ export async function getNotes() {
   return Array.isArray(notes) ? notes : [];
 }
 export async function saveNotes(notes) { await chrome.storage.local.set({ notes }); }
+// Changes the notes as they are stored now, so nothing saved meanwhile elsewhere is lost.
+export async function updateNotes(change) {
+  const notes = change(await getNotes());
+  await saveNotes(notes);
+  return notes;
+}
 
 export function normText(s) {
   return String(s || '').replace(/\s+/g, ' ').trim().slice(0, MAX_LEN);
@@ -39,13 +45,13 @@ export async function addNote({ text, url = '', title = '' }) {
 }
 
 export function parseTags(s) {
-  return [...new Set(String(s || '').split(/[,\n#]/).map((x) => x.trim().toLowerCase()).filter(Boolean))].slice(0, 12);
+  return [...new Set(String(s || '').split(/[,،؛;\n#]/).map((x) => x.trim().toLowerCase()).filter(Boolean))].slice(0, 12);
 }
 
 export function filterNotes(notes, query = '', tag = '') {
-  const q = String(query).toLowerCase().trim();
+  const q = fold(query).trim();
   return notes.filter((n) => (!tag || n.tags.includes(tag)) &&
-    (!q || (n.text + ' ' + n.note + ' ' + n.title + ' ' + n.host + ' ' + n.tags.join(' ')).toLowerCase().includes(q)));
+    (!q || fold(n.text + ' ' + n.note + ' ' + n.title + ' ' + n.host + ' ' + n.tags.join(' ')).includes(q)));
 }
 
 export function allTags(notes) {
@@ -63,7 +69,12 @@ export function searchLinks(text) {
   ];
 }
 
-const day = (ms) => new Date(ms).toISOString().slice(0, 10);
+/** Local date in the Persian calendar. */
+export const dayOf = (ms) => new Date(ms).toLocaleDateString('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit' });
+const day = dayOf;
+
+// Search treats Arabic and Persian forms of ye and kaf, and the half-space, as the same.
+const fold = (s) => String(s).toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, ' ');
 
 /** Persian digits for counts shown in the interface. */
 export const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
